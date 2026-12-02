@@ -1,15 +1,18 @@
 <?php
 
-$finder = (new PhpCsFixer\Finder())
+$finder = new PhpCsFixer\Finder()
     ->in(__DIR__)
     ->ignoreVCSIgnored(true)
     ->ignoreDotFiles(false)
 ;
 
-return (new PhpCsFixer\Config())
+return new PhpCsFixer\Config()
+    // PHP CS Fixer 3.95 stops at PHP 8.5 syntax, the code uses no PHP 8.6 syntax yet.
+    // To remove (and bump the migration set) once a release supports PHP 8.6.
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRiskyAllowed(true)
     ->setRules([
-        '@PHP81Migration' => true,
+        '@PHP8x5Migration' => true,
         '@PhpCsFixer' => true,
         '@Symfony' => true,
         '@Symfony:risky' => true,

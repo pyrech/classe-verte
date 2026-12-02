@@ -6,13 +6,17 @@
 .php-cs-fixer.cache
 .twig-cs-fixer.cache
 
+# Symfony reference and JSON schema of the config, generated when the container is built
 /config/reference.php
+/config/schema.json
 
 ###> symfony/framework-bundle ###
 /.env.local
 /.env.local.php
 /.env.*.local
-/config/secrets/prod/prod.decrypt.private.php
+/config/secrets/*/*.decrypt.private.php
+!/config/secrets/dev/dev.decrypt.private.php
+!/config/secrets/test/test.decrypt.private.php
 /public/bundles/
 /var/
 /vendor/

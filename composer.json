@@ -1,38 +1,39 @@
 {
     "type": "project",
     "license": "proprietary",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
     "require": {
-        "php": "^8.5.0",
+        "php": ">=8.6",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "symfony/console": ">=8.0.13",
-        "symfony/dotenv": ">=8.0.11",
-        "symfony/flex": "^2.10",
-        "symfony/framework-bundle": ">=8.0.13",
-        "symfony/http-client": ">=8.0.13",
-        "symfony/monolog-bundle": "^4.0.2",
-        "symfony/runtime": ">=8.0.13",
-        "symfony/twig-bundle": ">=8.0.8",
-        "symfony/yaml": ">=8.0.13"
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
+        "symfony/flex": "^2.12",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/http-client": "8.2.*",
+        "symfony/monolog-bundle": "^4.1.0",
+        "symfony/runtime": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/yaml": "8.2.*"
     },
     "require-dev": {
-        "phpunit/phpunit": "^13.1.13",
-        "symfony/browser-kit": ">=8.0.8",
-        "symfony/css-selector": ">=8.0.9",
-        "symfony/debug-bundle": ">=8.0.8",
-        "symfony/maker-bundle": "^v1.67.0",
-        "symfony/stopwatch": ">=8.0.8",
-        "symfony/web-profiler-bundle": ">=8.0.13"
+        "phpunit/phpunit": "^13.4.8",
+        "symfony/browser-kit": "8.2.*",
+        "symfony/css-selector": "8.2.*",
+        "symfony/debug-bundle": "8.2.*",
+        "symfony/maker-bundle": "^1.68.0",
+        "symfony/stopwatch": "8.2.*",
+        "symfony/web-profiler-bundle": "8.2.*"
     },
     "config": {
-        "preferred-install": {
-            "*": "dist"
-        },
-        "sort-packages": true,
         "allow-plugins": {
             "symfony/flex": true,
             "symfony/runtime": true
-        }
+        },
+        "bump-after-update": true,
+        "discard-changes": true,
+        "sort-packages": true
     },
     "autoload": {
         "psr-4": {
@@ -45,40 +46,37 @@
         }
     },
     "replace": {
-        "paragonie/random_compat": "2.*",
         "symfony/polyfill-ctype": "*",
-        "symfony/polyfill-iconv": "*"
+        "symfony/polyfill-iconv": "*",
+        "symfony/polyfill-php72": "*",
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php74": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*",
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*",
+        "symfony/polyfill-php85": "*"
     },
     "scripts": {
-        "symfony-scripts": [
-            "rm -rf var/cache/*",
-            "bin/console assets:install public --relative"
-        ],
-        "post-install-cmd": [
-            "@symfony-scripts"
-        ],
-        "post-update-cmd": [
-            "@symfony-scripts"
-        ],
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
-            "assets:install %PUBLIC_DIR%": "symfony-cmd",
-            "ckeditor:install": "symfony-cmd"
-        }
-    },
-    "config": {
-        "allow-plugins": {
-            "symfony/flex": true,
-            "symfony/runtime": true
+            "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
-        "bump-after-update": true,
-        "discard-changes" : true,
-        "sort-packages": true
+        "post-install-cmd": [
+            "@auto-scripts"
+        ],
+        "post-update-cmd": [
+            "@auto-scripts"
+        ]
+    },
+    "conflict": {
+        "symfony/symfony": "*"
     },
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "8.0.*"
+            "require": "8.2.*"
         }
     }
 }

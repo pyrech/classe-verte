@@ -1,0 +1,42 @@
+# Used by production builds (additional build context "app" pointing here, see
+# the "Production stages" of infrastructure/docker/services/php/Dockerfile).
+# Only source files needed at runtime should be sent to the build context.
+.castor
+.git
+.github
+.home
+.idea
+.worktrees
+infrastructure
+tests
+tools
+var
+vendor
+.editorconfig
+.env.dev
+.env.test
+.gitattributes
+.gitignore
+.php-cs-fixer.php
+*.md
+*.zip
+castor.php
+phpstan.neon
+phpunit.dist.xml
+phpunit.xml.dist
+
+# Local/generated files that must never end up baked into the image (some
+# carry secrets, e.g. the prod secrets decryption key)
+.castor.stub.php
+.env.local
+.env.local.php
+.env.*.local
+.php-cs-fixer.cache
+.phpunit.cache
+.phpunit.result.cache
+.twig-cs-fixer.cache
+phpunit.xml
+config/reference.php
+config/schema.json
+config/secrets/prod/prod.decrypt.private.php
+public/bundles
