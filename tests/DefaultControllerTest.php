@@ -14,9 +14,23 @@ class DefaultControllerTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', "Est-ce que c'est bientôt la classe verte ?");
-        // The CSP of the production only allows stylesheets served by the application
+        // The CSP of the production only allows scripts and stylesheets served by the application
         $this->assertSelectorExists('link[rel="stylesheet"][href^="/style.css?v="]');
         $this->assertSelectorNotExists('style');
+        $this->assertSelectorExists('script[src^="/script.js?v="]');
+        $this->assertSelectorNotExists('script:not([src])');
+    }
+
+    public function testCounterBeforeTheClasseVerte(): void
+    {
+        $client = static::createClient();
+        $estCeQueCEst = new EstCeQueCEst('+10 days', '+14 days');
+        static::getContainer()->set(EstCeQueCEst::class, $estCeQueCEst);
+        $client->request('GET', '/');
+
+        $this->assertResponseIsSuccessful();
+        // public/script.js reads the start of the classe verte from this attribute
+        $this->assertSelectorExists(\sprintf('.counter[data-start="%d"]', $estCeQueCEst->getStart()->getTimestamp()));
     }
 
     public function testApiBeforeTheClasseVerte(): void

@@ -21,6 +21,7 @@ class DefaultController extends AbstractController
             'subtitle' => $content->getSubtitle(),
             'start' => $estCeQueCEst->getStart(),
             'now' => new \DateTime(),
+            'script_version' => hash_file('xxh3', $kernelProjectDir . '/public/script.js'),
             'style_version' => hash_file('xxh3', $kernelProjectDir . '/public/style.css'),
         ]);
     }
