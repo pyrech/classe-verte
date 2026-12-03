@@ -10,23 +10,13 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <style type="text/css">
-        body {
-            text-align:center;
-            padding-top:40px
-        }
-        .hidden {
-            display: none;
-        }
-        p.title {
-            font-weight: bold;
-        }
-        p.title, p.subtitle {
-            font-family:Verdana;
-            font-size:40px;
-            padding-bottom:40px
-        }
-    </style>
+    {# Static files are cached for a long time by the web server: the version changes with the content #}
+    <link rel="stylesheet" href="/style.css?v={{ style_version }}" />
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="/script.js?v={{ script_version }}" defer></script>
 {% endblock %}
 
 {% block body %}
@@ -38,7 +28,7 @@
         {% macro getDirtyFrenchPlurial(count, singular, plural) %}
             {{ count > 1 ? plural : singular }}
         {% endmacro %}
-        <div class="counter">
+        <div class="counter" data-start="{{ start.timestamp }}">
             Temps restant avant la classe verte:
             <span class="part days">
                 <span class="number">{{ diff.days }}</span>
@@ -59,68 +49,4 @@
             </span>
         </div>
     {% endif %}
-{% endblock %}
-
-{% block javascripts %}
-    {{ parent() }}
-    {% if now < start %}
-        <script>
-            (() => {
-                var initCounter = function() {
-                    var counter = document.querySelector('.counter');
-                    if (!counter) {
-                        return;
-                    }
-
-                    var dn = counter.querySelector('.days .number');
-                    var du = counter.querySelector('.days .unit');
-                    var hn = counter.querySelector('.hours .number');
-                    var hu = counter.querySelector('.hours .unit');
-                    var mn = counter.querySelector('.minutes .number');
-                    var mu = counter.querySelector('.minutes .unit');
-                    var sn = counter.querySelector('.seconds .number');
-                    var su = counter.querySelector('.seconds .unit');
-
-                    if (!dn || !du || !hn || !hu || !mn || !mu || !sn || !su) {
-                        return;
-                    }
-
-                    var a = function(c, s, p) {return c > 1 ? p : s;};
-                    var b = function() {
-                        var t = {{ start.timestamp }} - new Date().getTime() / 1000;
-                        var d = Math.floor( t / (60 * 60 * 24) );
-                        var h = Math.floor( (t / (60 * 60)) % 24 );
-                        var m = Math.floor( (t / 60) % 60 );
-                        var s = Math.floor( t % 60 );
-
-                        dn.innerHTML = d;
-                        du.innerHTML = a(d, 'jour', 'jours');
-                        hn.innerHTML = h;
-                        hu.innerHTML = a(h, 'heure', 'heures');
-                        mn.innerHTML = m;
-                        mu.innerHTML = a(m, 'minute', 'minutes');
-                        sn.innerHTML = s;
-                        su.innerHTML = a(s, 'seconde', 'secondes');
-                    };
-
-                    window.setInterval(b, 1000);
-                    b();
-                };
-
-                if (document.readyState === 'loading') {
-                    document.addEventListener('DOMContentLoaded', initCounter, {once: true});
-                } else {
-                    initCounter();
-                }
-            })();
-        </script>
-    {% endif %}
-
-    <script async>
-        if ('serviceWorker' in window.navigator) {
-            window.addEventListener('load', function () {
-                navigator.serviceWorker.getRegistrations().then( function(registrations) { for(let registration of registrations) {  registration.unregister(); } });
-            });
-        }
-    </script>
 {% endblock %}

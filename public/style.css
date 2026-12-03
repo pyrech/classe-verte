@@ -1,0 +1,18 @@
+body {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.hidden {
+    display: none;
+}
+
+p.title {
+    font-weight: bold;
+}
+
+p.title, p.subtitle {
+    font-family: Verdana;
+    font-size: 40px;
+    padding-bottom: 40px;
+}
