@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class DefaultController extends AbstractController
 {
     #[Route('/', name: 'index')]
-    public function index(EstCeQueCEst $estCeQueCEst): Response
+    public function index(EstCeQueCEst $estCeQueCEst, string $kernelProjectDir): Response
     {
         $content = new Content($estCeQueCEst->bientotLaClasseVerte());
 
@@ -21,6 +21,7 @@ class DefaultController extends AbstractController
             'subtitle' => $content->getSubtitle(),
             'start' => $estCeQueCEst->getStart(),
             'now' => new \DateTime(),
+            'style_version' => hash_file('xxh3', $kernelProjectDir . '/public/style.css'),
         ]);
     }
 

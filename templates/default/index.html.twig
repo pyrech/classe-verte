@@ -10,23 +10,8 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <style type="text/css">
-        body {
-            text-align:center;
-            padding-top:40px
-        }
-        .hidden {
-            display: none;
-        }
-        p.title {
-            font-weight: bold;
-        }
-        p.title, p.subtitle {
-            font-family:Verdana;
-            font-size:40px;
-            padding-bottom:40px
-        }
-    </style>
+    {# Static files are cached for a long time by the web server: the version changes with the content #}
+    <link rel="stylesheet" href="/style.css?v={{ style_version }}" />
 {% endblock %}
 
 {% block body %}

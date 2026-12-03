@@ -14,6 +14,9 @@ class DefaultControllerTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', "Est-ce que c'est bientôt la classe verte ?");
+        // The CSP of the production only allows stylesheets served by the application
+        $this->assertSelectorExists('link[rel="stylesheet"][href^="/style.css?v="]');
+        $this->assertSelectorNotExists('style');
     }
 
     public function testApiBeforeTheClasseVerte(): void
